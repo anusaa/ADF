@@ -12,7 +12,15 @@
 					"name": "sourceCSV"
 				}
 			],
-			"sinks": [],
+			"sinks": [
+				{
+					"dataset": {
+						"referenceName": "dataflow_sink",
+						"type": "DatasetReference"
+					},
+					"name": "sink"
+				}
+			],
 			"transformations": [
 				{
 					"name": "select1"
@@ -22,6 +30,9 @@
 				},
 				{
 					"name": "split1"
+				},
+				{
+					"name": "derivedColumn1"
 				}
 			],
 			"scriptLines": [
@@ -52,7 +63,15 @@
 				"     skipDuplicateMapOutputs: true) ~> select1",
 				"select1 filter(CATEGORY=='Electronics') ~> filter1",
 				"filter1 split(PRODUCT_NAME=='Monitor',",
-				"     disjoint: false) ~> split1@(Monitor, NotMonitor)"
+				"     disjoint: false) ~> split1@(Monitor, NotMonitor)",
+				"split1@NotMonitor derive(UNIT_PRICE = UNIT_PRICE*2) ~> derivedColumn1",
+				"split1@Monitor sink(allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     umask: 0022,",
+				"     preCommands: [],",
+				"     postCommands: [],",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> sink"
 			]
 		}
 	}
