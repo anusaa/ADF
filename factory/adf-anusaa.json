@@ -1,0 +1,16 @@
+{
+	"name": "adf-anusaa",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "eastus",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "eb11c868-be69-45b4-b219-4bc9d4529256",
+		"tenantId": "61da5855-ff93-4b2e-a88c-091658e87fe7"
+	}
+}
