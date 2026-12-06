@@ -1,0 +1,59 @@
+{
+	"name": "transformcsv",
+	"properties": {
+		"type": "MappingDataFlow",
+		"typeProperties": {
+			"sources": [
+				{
+					"dataset": {
+						"referenceName": "dataflow_source",
+						"type": "DatasetReference"
+					},
+					"name": "sourceCSV"
+				}
+			],
+			"sinks": [],
+			"transformations": [
+				{
+					"name": "select1"
+				},
+				{
+					"name": "filter1"
+				},
+				{
+					"name": "split1"
+				}
+			],
+			"scriptLines": [
+				"source(output(",
+				"          SALES_ID as short,",
+				"          CUSTOMER_ID as short,",
+				"          PRODUCT_NAME as string,",
+				"          CATEGORY as string,",
+				"          QUANTITY as short,",
+				"          UNIT_PRICE as short,",
+				"          TOTAL_AMOUNT as short,",
+				"          SALES_DATE as date",
+				"     ),",
+				"     allowSchemaDrift: true,",
+				"     validateSchema: false,",
+				"     ignoreNoFilesFound: false) ~> sourceCSV",
+				"sourceCSV select(mapColumn(",
+				"          SALES_ID,",
+				"          CUSTOMER_ID,",
+				"          PRODUCT_NAME,",
+				"          CATEGORY,",
+				"          QUANTITY,",
+				"          UNIT_PRICE,",
+				"          TOTAL_AMOUNT,",
+				"          SALES_DATE",
+				"     ),",
+				"     skipDuplicateMapInputs: true,",
+				"     skipDuplicateMapOutputs: true) ~> select1",
+				"select1 filter(CATEGORY=='Electronics') ~> filter1",
+				"filter1 split(PRODUCT_NAME=='Monitor',",
+				"     disjoint: false) ~> split1@(Monitor, NotMonitor)"
+			]
+		}
+	}
+}
